@@ -3,6 +3,8 @@
 #include <string>
 #include <fstream>
 #include <tbb/tbb.h>
+#include <ipp.h>
+
 
 inline unsigned int calculatePassword(const std::string &path)
 {
@@ -21,8 +23,8 @@ inline unsigned int calculatePassword(const std::string &path)
     {
         // left for negative, right for positive
         // not sure if there's a null char but space seems to get lopped off in stoi for Right direction values
-        std::replace(rotation.begin(), rotation.end(), 'R', ' ');
-        std::replace(rotation.begin(), rotation.end(), 'L', '-');
+        std::ranges::replace(rotation, 'R', ' ');
+        std::ranges::replace(rotation, 'L', '-');
 
         // Offset safe position
         trackedNumber += std::stoi(rotation);

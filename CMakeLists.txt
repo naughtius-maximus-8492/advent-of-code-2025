@@ -14,6 +14,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(Catch2)
 
 find_package(TBB REQUIRED)
+find_package(IPP REQUIRED)
 
 add_executable(
         secret-entrance
@@ -29,4 +30,4 @@ add_executable(
         day-one/secretEntrance.h
 )
 
-target_link_libraries(benchmarks PRIVATE Catch2::Catch2WithMain TBB::tbb)
+target_link_libraries(benchmarks PRIVATE Catch2::Catch2WithMain TBB::tbb IPP::ipps)
